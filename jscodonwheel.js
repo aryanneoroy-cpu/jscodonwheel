@@ -72,7 +72,7 @@ function Codonwheel() {
             var target = $('<div>', { class: 'codonwheel' }).hide().appendTo('body');
         }
         
-        var codon1 = 'XXX', codon2 = 'XXX';
+        var codon1 = '', codon2 = '';
         var wildtype_struct=false, mutant_struct=false;
 
         var aainfo = $('<div>', { id: 'aainfo' }).appendTo(target).css({'max-width':'750px','margin':'0 auto'});
