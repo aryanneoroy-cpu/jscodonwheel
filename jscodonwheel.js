@@ -473,29 +473,25 @@ function Codonwheel() {
             aamutanttext.empty();
             aamutantheader.empty();
 
-            var wh = 0, mh = 0;
-            if (aa1) {
-                aa1.svgwildtype.attr('opacity', 1);
-                var t = aatext(aa1, 'Wildtype');
-                aawildtypeheader.append(t.header);
-                aawildtypetext.append(t.body);
-                wh = 200;
-            }
-            if (aa2) {
-                aa2.svgmutant.attr('opacity', 1);
-                var t = aatext(aa2, 'Mutant');
-                aamutanttext.append(t.body);
-                aamutantheader.append(t.header);
-                mh = 200;
-            }
-            aawildtypeinfo.finish().animate({ height: wh + 'px' });
-            aamutantinfo.finish().animate({ height: mh + 'px' });
+            if (aa1) aa1.svgwildtype.attr('opacity', 1);
+            if (aa2) aa2.svgmutant.attr('opacity', 1);
+
+            var wt = aatext(aa1, 'Wildtype', codon1);
+            var mt = aatext(aa2, 'Mutant', codon2);
+            aawildtypeheader.append(wt.header);
+            aawildtypetext.append(wt.body);
+            aamutantheader.append(mt.header);
+            aamutanttext.append(mt.body);
+
+            // Keep the information boxes visible so empty inputs can show placeholders.
+            aawildtypeinfo.finish().animate({ height: '200px' });
+            aamutantinfo.finish().animate({ height: '200px' });
         }
-        function aatext(aa, label) {
+        function aatext(aa, label, input) {
             var t = {};
             t.header = $('<div>').css({
                 'font-family': 'monospace',
-                'font-size': '1.25em',
+                'font-size': '1.1em',
                 'font-weight': 'bold',
                 'padding': '8px 10px 4px'
             });
@@ -506,20 +502,35 @@ function Codonwheel() {
                 'padding': '2px 10px 10px'
             });
 
-            t.header.text((label ? label + ': ' : '') + 'AminoAcid("' + aa.full + '") {');
-
-            $.each(aa.display_info, function (i, field) {
-                var key = Object.keys(field)[0];
+            function addRow(key, value, muted) {
                 var row = $('<div>').appendTo(t.body).css({ 'white-space': 'normal' });
                 $('<span>').appendTo(row).text(key + ': ').css({
                     'color': '#64748b',
                     'font-weight': 'bold'
                 });
-                $('<span>').appendTo(row).text(field[key]).css({
-                    'color': '#172033',
+                $('<span>').appendTo(row).text(value).css({
+                    'color': muted ? '#94a3b8' : '#172033',
                     'font-weight': 'bold'
                 });
-            });
+            }
+
+            var value = (input || '').trim();
+            if (aa) {
+                t.header.text(label + ': AminoAcid("' + aa.full + '") {');
+                $.each(aa.display_info, function (i, field) {
+                    var key = Object.keys(field)[0];
+                    addRow(key, field[key], false);
+                });
+            } else if (value.length === 0) {
+                t.header.text(label + ': AminoAcid {');
+                addRow('Side chain', '—', true);
+                addRow('Charge', '—', true);
+                addRow('Hydropathy', '—', true);
+            } else {
+                t.header.text(label + ': Error');
+                addRow('Input', '"' + value + '"', false);
+                addRow('Error', 'Invalid amino acid or codon', false);
+            }
 
             $('<div>').appendTo(t.body).text('}').css({ 'color': '#64748b' });
             return t;
