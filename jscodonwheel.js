@@ -472,37 +472,66 @@ function Codonwheel() {
             aawildtypeheader.empty();
             aamutanttext.empty();
             aamutantheader.empty();
-            var wh = 0, mh = 0;
-            if (aa1) {
-                aa1.svgwildtype.attr('opacity', 1);
-                var t = aatext(aa1);
-                aawildtypeheader.append(t.header);
-                aawildtypetext.append(t.body);
-                wh = 200;
-            }
-            if (aa2) {
-                aa2.svgmutant.attr('opacity', 1);
-                var t = aatext(aa2);
-                aamutanttext.append(t.body);
-                aamutantheader.append(t.header);
-                mh = 200;
-            }
-            aawildtypeinfo.finish().animate({ height: wh + 'px' });
-            aamutantinfo.finish().animate({height: mh + 'px'});
+            if (aa1) aa1.svgwildtype.attr('opacity', 1);
+            if (aa2) aa2.svgmutant.attr('opacity', 1);
+
+            var wildtypeDisplay = aatext(aa1, 'Wildtype');
+            var mutantDisplay = aatext(aa2, 'Mutant');
+            aawildtypeheader.append(wildtypeDisplay.header);
+            aawildtypetext.append(wildtypeDisplay.body);
+            aamutantheader.append(mutantDisplay.header);
+            aamutanttext.append(mutantDisplay.body);
+
+            // Keep both constructor panels visible before and after a selection.
+            aawildtypeinfo.finish().animate({ height: '200px' });
+            aamutantinfo.finish().animate({ height: '200px' });
 
         }
-        function aatext(aa) {
+        function aatext(aa, label) {
             var t = {};
-            t.header = $('<div>');
-            t.body = $('<div>');
-            
-            t.header.text(aa.letter + ': ' + aa.full + '(' + aa.abbr + ')').css('font-size', '1.5em');
-            $.each(aa.display_info, function (i, e) {
-                var key = Object.keys(e);
-                $('<span>').appendTo(t.body).text(key + ': ').css('font-color', 'darkgrey');
-                $('<span>').appendTo(t.body).text(e[key]).css('font-weight','bold');
-                $('<br>').appendTo(t.body);
+            t.header = $('<div>').css({
+                'font-family': 'monospace',
+                'font-size': '1.25em',
+                'font-weight': 'bold',
+                'padding': '8px 10px 4px'
             });
+            t.body = $('<div>').css({
+                'font-family': 'monospace',
+                'font-size': '0.95em',
+                'line-height': '1.65',
+                'padding': '2px 10px 10px'
+            });
+
+            var title = aa ? 'AminoAcid("' + aa.full + '") {' : 'AminoAcid() {';
+            t.header.text(label + ': ' + title);
+
+            var descriptions = {
+                'Side chain': 'chemical group attached to the amino acid backbone',
+                'Charge': 'positive, negative, or neutral',
+                'Hydropathy': 'how the side chain interacts with water',
+                'Stop codon': 'signals the end of protein translation'
+            };
+
+            var fields = aa ? aa.display_info : [
+                { 'Side chain': 'Side chain' },
+                { 'Charge': 'Charge' },
+                { 'Hydropathy': 'Hydropathy' }
+            ];
+
+            $.each(fields, function (i, field) {
+                var key = Object.keys(field)[0];
+                var row = $('<div>').appendTo(t.body).css({ 'white-space': 'normal' });
+                $('<span>').appendTo(row).text(key + ': ').css({
+                    'color': '#64748b',
+                    'font-weight': 'bold'
+                });
+                $('<span>').appendTo(row).text(aa ? field[key] : descriptions[key] || field[key]).css({
+                    'color': aa ? '#172033' : '#64748b',
+                    'font-weight': aa ? 'bold' : 'normal'
+                });
+            });
+
+            $('<div>').appendTo(t.body).text('}').css({ 'color': '#64748b' });
             return t;
         }
         function clone(obj) {
@@ -534,8 +563,7 @@ function Codonwheel() {
             }
 
         }
-        
-
+        redraw();
         return target;
     }
     return this;
