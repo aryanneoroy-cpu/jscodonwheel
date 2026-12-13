@@ -1,94 +1,252 @@
-/********** Footer style **************************/
-.footer {
-	background-color:rgb(240,250,250);
-    padding: 10px 20px;
-    font-size: 12px;
-    margin-top:2em;
-}
-.footer-section-title {
-	font-weight: bold;
-}
+/* =========================================================
+   Codon Wheel — full-page visual theme
+   ========================================================= */
 
-.footer-section-text {
-	font-weight: normal;
-}
-
-.disclaimer-text {
-	font-weight: normal;
-    font-style: italic;
+:root {
+    --page-bg: #eef3fb;
+    --surface: #ffffff;
+    --surface-soft: #f7f9fe;
+    --ink: #17233d;
+    --muted: #64748b;
+    --line: #dce5f2;
+    --blue: #2563eb;
+    --blue-dark: #1d4ed8;
+    --pink: #db2777;
+    --shadow: 0 14px 40px rgba(31, 52, 91, 0.09);
 }
 
+/* Page foundation */
+html {
+    min-height: 100%;
+    background: var(--page-bg);
+}
 
-/********** Codon wheel interface polish **************************/
+body {
+    min-height: 100vh;
+    margin: 0;
+    padding: 34px 18px 48px;
+    color: var(--ink);
+    font-family: Inter, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background:
+        radial-gradient(ellipse at 8% 3%, rgba(96, 165, 250, 0.16), transparent 34rem),
+        radial-gradient(ellipse at 92% 12%, rgba(244, 114, 182, 0.13), transparent 32rem),
+        linear-gradient(180deg, #f5f8ff 0%, #edf2fa 55%, #eaf0f8 100%);
+}
+
 #widget {
-    max-width: 980px;
+    width: min(1120px, 100%);
+    max-width: 1120px;
+    box-sizing: border-box;
     margin: 0 auto;
-    padding: 18px 16px 28px;
-    color: #172033;
-    font-family: Arial, sans-serif;
+    padding: clamp(18px, 3vw, 34px);
+    color: var(--ink);
+    font-family: inherit;
+    background: rgba(255, 255, 255, 0.82);
+    border: 1px solid rgba(255, 255, 255, 0.9);
+    border-radius: 26px;
+    box-shadow: var(--shadow);
+    backdrop-filter: blur(10px);
 }
-#widget #codonwheel {
-    max-width: 750px;
-    margin: 0 auto;
+
+/* Main comparison heading */
+#widget #aainfo {
+    max-width: 940px;
+    margin: 0 auto 24px;
 }
-#widget .input-nucleotides {
-    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+
+#widget #aainfo h3 {
+    color: var(--ink) !important;
+    font-size: clamp(23px, 3vw, 29px) !important;
+    letter-spacing: -0.035em;
 }
-#widget .input-nucleotides:focus {
-    border-color: #64748b;
-    outline: none;
-    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.16);
+
+#widget #aainfo p {
+    color: var(--muted) !important;
+    font-size: 14px !important;
+    line-height: 1.65;
 }
+
+#widget #aainfo small {
+    color: var(--muted) !important;
+    line-height: 1.6;
+}
+
+/* Input cards */
 #widget .amino-acid-card {
     min-width: 0;
-}
-@media (max-width: 600px) {
-    #widget {
-        padding: 12px 8px 22px;
-    }
-    #widget .amino-acid-card {
-        width: 100%;
-        margin: 0 0 12px;
-    }
+    padding: 17px;
+    border-radius: 17px;
+    box-shadow: 0 7px 22px rgba(31, 52, 91, 0.06);
+    transition: transform 160ms ease, box-shadow 160ms ease;
 }
 
+#widget .amino-acid-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(31, 52, 91, 0.1);
+}
 
-/********** Color and information hierarchy **************************/
 #widget .wildtype-card {
     border: 1px solid #bfdbfe;
-    border-top: 4px solid #2563eb;
-    background: linear-gradient(145deg, #eff6ff 0%, #ffffff 82%);
+    border-top: 4px solid var(--blue);
+    background: linear-gradient(145deg, #eaf3ff 0%, #ffffff 78%);
 }
+
 #widget .mutant-card {
     border: 1px solid #fbcfe8;
-    border-top: 4px solid #db2777;
-    background: linear-gradient(145deg, #fdf2f8 0%, #ffffff 82%);
+    border-top: 4px solid var(--pink);
+    background: linear-gradient(145deg, #fff0f7 0%, #ffffff 78%);
 }
+
 #widget .wildtype-card > label {
-    color: #1d4ed8 !important;
+    color: var(--blue-dark) !important;
 }
+
 #widget .mutant-card > label {
     color: #be185d !important;
 }
+
+#widget .input-nucleotides {
+    box-sizing: border-box;
+    width: 100%;
+    min-height: 46px;
+    padding: 10px 13px;
+    border: 1px solid var(--line);
+    border-radius: 11px;
+    color: var(--ink);
+    font: 600 15px/1.4 inherit;
+    outline: none;
+    transition: border-color 150ms ease, box-shadow 150ms ease, background 150ms ease;
+}
+
 #widget .wildtype-card .input-nucleotides {
     background: #dbeafe !important;
     border-color: #93c5fd;
 }
+
 #widget .mutant-card .input-nucleotides {
     background: #fce7f3 !important;
     border-color: #f9a8d4;
 }
+
+#widget .input-nucleotides::placeholder {
+    color: #8290a7;
+    font-weight: 400;
+}
+
 #widget .wildtype-card .input-nucleotides:focus {
-    border-color: #2563eb;
-    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+    border-color: var(--blue);
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(37, 99, 235, 0.14);
 }
+
 #widget .mutant-card .input-nucleotides:focus {
-    border-color: #db2777;
-    box-shadow: 0 0 0 3px rgba(219, 39, 119, 0.18);
+    border-color: var(--pink);
+    background: #ffffff !important;
+    box-shadow: 0 0 0 4px rgba(219, 39, 119, 0.14);
 }
-#widget #aainfo .amino-acid-card {
-    overflow: hidden;
-}
+
+/* Amino acid detail panels */
 #widget #aainfo .amino-acid-card > div > div {
     box-shadow: 0 4px 12px rgba(15, 23, 42, 0.05);
+}
+
+#widget #aainfo .amino-acid-card > div {
+    border-radius: 10px;
+}
+
+#widget #aainfo .amino-acid-card > div > div > div {
+    border-radius: 8px;
+}
+
+/* Codon wheel as the visual centerpiece */
+#widget #codonwheel {
+    width: 100%;
+    max-width: 790px;
+    margin: 10px auto 0;
+    padding: clamp(8px, 2vw, 20px);
+    box-sizing: border-box;
+    border: 1px solid #dce5f2;
+    border-radius: 22px;
+    background: linear-gradient(145deg, #ffffff 0%, #f8faff 100%);
+    box-shadow: 0 10px 30px rgba(31, 52, 91, 0.08);
+}
+
+#widget #codonwheel svg {
+    display: block;
+    overflow: visible;
+}
+
+#widget #codonwheel svg path {
+    transition: fill 160ms ease, opacity 160ms ease, stroke 160ms ease;
+}
+
+#widget #codonwheel svg path.clickable:hover {
+    stroke: #17233d;
+    stroke-width: 2px;
+    filter: brightness(0.96);
+}
+
+#widget #codonwheel svg text {
+    fill: #17233d;
+    font-family: Inter, "Segoe UI", Arial, sans-serif;
+    font-weight: 600;
+    pointer-events: none;
+}
+
+/* Footer */
+.footer {
+    margin-top: 28px;
+    padding: 18px 20px;
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.65;
+    background: #e8eef8;
+    border: 1px solid #d8e2f0;
+    border-radius: 14px;
+}
+
+.footer-section-title {
+    color: #334155;
+    font-weight: 700;
+}
+
+.footer-section-text {
+    font-weight: 400;
+}
+
+.disclaimer-text {
+    color: #64748b;
+    font-style: italic;
+}
+
+/* Small screens */
+@media (max-width: 700px) {
+    body {
+        padding: 12px 8px 24px;
+    }
+
+    #widget {
+        padding: 14px 10px 20px;
+        border-radius: 18px;
+    }
+
+    #widget .amino-acid-card {
+        width: 100%;
+        margin: 0 0 12px;
+        padding: 14px;
+    }
+
+    #widget #codonwheel {
+        padding: 4px;
+        border-radius: 14px;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    #widget *,
+    #widget *::before,
+    #widget *::after {
+        transition-duration: 0.01ms !important;
+        animation-duration: 0.01ms !important;
+    }
 }
