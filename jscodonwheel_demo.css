@@ -17,3 +17,37 @@
 	font-weight: normal;
     font-style: italic;
 }
+
+
+/********** Codon wheel interface polish **************************/
+#widget {
+    max-width: 980px;
+    margin: 0 auto;
+    padding: 18px 16px 28px;
+    color: #172033;
+    font-family: Arial, sans-serif;
+}
+#widget #codonwheel {
+    max-width: 750px;
+    margin: 0 auto;
+}
+#widget .input-nucleotides {
+    transition: border-color 0.15s ease, box-shadow 0.15s ease;
+}
+#widget .input-nucleotides:focus {
+    border-color: #64748b;
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(100, 116, 139, 0.16);
+}
+#widget .amino-acid-card {
+    min-width: 0;
+}
+@media (max-width: 600px) {
+    #widget {
+        padding: 12px 8px 22px;
+    }
+    #widget .amino-acid-card {
+        width: 100%;
+        margin: 0 0 12px;
+    }
+}
