@@ -461,31 +461,35 @@ function Codonwheel() {
             var aa2 = find_aa(codon2);
             wildtype_struct = aa1;
             mutant_struct = aa2;
-            
+
             var paths = svg.selectAll('path:not(.nofill)');
             var data = paths.data();
             paths.data(data);
-            paths.attr('fill', function (d) { return color(d); });            
+            paths.attr('fill', function (d) { return color(d); });
 
             $('#aainfo use').attr('opacity', 0);
             aawildtypetext.empty();
             aawildtypeheader.empty();
             aamutanttext.empty();
             aamutantheader.empty();
-            if (aa1) aa1.svgwildtype.attr('opacity', 1);
-            if (aa2) aa2.svgmutant.attr('opacity', 1);
 
-            var wildtypeDisplay = aatext(aa1, 'Wildtype');
-            var mutantDisplay = aatext(aa2, 'Mutant');
-            aawildtypeheader.append(wildtypeDisplay.header);
-            aawildtypetext.append(wildtypeDisplay.body);
-            aamutantheader.append(mutantDisplay.header);
-            aamutanttext.append(mutantDisplay.body);
-
-            // Keep both constructor panels visible before and after a selection.
-            aawildtypeinfo.finish().animate({ height: '200px' });
-            aamutantinfo.finish().animate({ height: '200px' });
-
+            var wh = 0, mh = 0;
+            if (aa1) {
+                aa1.svgwildtype.attr('opacity', 1);
+                var t = aatext(aa1, 'Wildtype');
+                aawildtypeheader.append(t.header);
+                aawildtypetext.append(t.body);
+                wh = 200;
+            }
+            if (aa2) {
+                aa2.svgmutant.attr('opacity', 1);
+                var t = aatext(aa2, 'Mutant');
+                aamutanttext.append(t.body);
+                aamutantheader.append(t.header);
+                mh = 200;
+            }
+            aawildtypeinfo.finish().animate({ height: wh + 'px' });
+            aamutantinfo.finish().animate({ height: mh + 'px' });
         }
         function aatext(aa, label) {
             var t = {};
@@ -502,32 +506,18 @@ function Codonwheel() {
                 'padding': '2px 10px 10px'
             });
 
-            var title = aa ? 'AminoAcid("' + aa.full + '") {' : 'AminoAcid() {';
-            t.header.text(label + ': ' + title);
+            t.header.text((label ? label + ': ' : '') + 'AminoAcid("' + aa.full + '") {');
 
-            var descriptions = {
-                'Side chain': 'chemical group attached to the amino acid backbone',
-                'Charge': 'positive, negative, or neutral',
-                'Hydropathy': 'how the side chain interacts with water',
-                'Stop codon': 'signals the end of protein translation'
-            };
-
-            var fields = aa ? aa.display_info : [
-                { 'Side chain': 'Side chain' },
-                { 'Charge': 'Charge' },
-                { 'Hydropathy': 'Hydropathy' }
-            ];
-
-            $.each(fields, function (i, field) {
+            $.each(aa.display_info, function (i, field) {
                 var key = Object.keys(field)[0];
                 var row = $('<div>').appendTo(t.body).css({ 'white-space': 'normal' });
                 $('<span>').appendTo(row).text(key + ': ').css({
                     'color': '#64748b',
                     'font-weight': 'bold'
                 });
-                $('<span>').appendTo(row).text(aa ? field[key] : descriptions[key] || field[key]).css({
-                    'color': aa ? '#172033' : '#64748b',
-                    'font-weight': aa ? 'bold' : 'normal'
+                $('<span>').appendTo(row).text(field[key]).css({
+                    'color': '#172033',
+                    'font-weight': 'bold'
                 });
             });
 
