@@ -75,23 +75,68 @@ function Codonwheel() {
         var codon1 = '', codon2 = '';
         var wildtype_struct=false, mutant_struct=false;
 
-        var aainfo = $('<div>', { id: 'aainfo' }).appendTo(target).css({'max-width':'750px','margin':'0 auto'});
-        var aawildtype = $('<div>', { class: 'aainfo' }).appendTo(aainfo);
-        var aamutant = $('<div>', { class: 'aainfo' }).appendTo(aainfo);
-        var wildtype = $('<input>', { placeholder: 'Wildtype codon or a.a.', class: 'input-nucleotides' }).css('background-color', options.colors.wildtype).appendTo(aawildtype);
-        var mutant = $('<input>', { placeholder: 'Mutant codon or a.a.', class: 'input-nucleotides' }).css('background-color', options.colors.mutant).appendTo(aamutant);
-        $('.aainfo').css({
-            position:'relative',
+        var aainfo = $('<div>', { id: 'aainfo' }).appendTo(target).css({
+            'max-width': '900px',
+            'margin': '0 auto 18px',
+            'font-family': 'Arial, sans-serif'
+        });
+        $('<div>').appendTo(aainfo).css({ 'padding': '4px 2px 14px' })
+            .append($('<h3>').text('Compare amino acids').css({
+                'font-size': '22px', 'font-weight': '700', 'margin': '0 0 5px', 'color': '#172033'
+            }))
+            .append($('<p>').text('Enter a DNA codon or amino acid to see its properties and highlight it on the wheel.')
+                .css({ 'margin': 0, 'color': '#64748b', 'font-size': '14px' }));
+
+        var aawildtype = $('<div>', { class: 'aainfo amino-acid-card wildtype-card' }).appendTo(aainfo);
+        var aamutant = $('<div>', { class: 'aainfo amino-acid-card mutant-card' }).appendTo(aainfo);
+        $('<label>').text('Wildtype').appendTo(aawildtype).css({
+            'display': 'block', 'font-size': '13px', 'font-weight': '700',
+            'color': '#334155', 'margin': '0 0 7px'
+        });
+        $('<label>').text('Mutant').appendTo(aamutant).css({
+            'display': 'block', 'font-size': '13px', 'font-weight': '700',
+            'color': '#334155', 'margin': '0 0 7px'
+        });
+        var wildtype = $('<input>', {
+            placeholder: 'e.g. ATG, Met, or M',
+            class: 'input-nucleotides',
+            'aria-label': 'Wildtype codon or amino acid',
+            autocomplete: 'off',
+            spellcheck: 'false'
+        }).css('background-color', options.colors.wildtype).appendTo(aawildtype);
+        var mutant = $('<input>', {
+            placeholder: 'e.g. GCT, Ala, or A',
+            class: 'input-nucleotides',
+            'aria-label': 'Mutant codon or amino acid',
+            autocomplete: 'off',
+            spellcheck: 'false'
+        }).css('background-color', options.colors.mutant).appendTo(aamutant);
+        $('<small>').text('Use a 3-letter DNA codon, amino acid name, abbreviation, or 1-letter code.')
+            .appendTo(aainfo).css({
+                'display': 'block', 'color': '#64748b', 'font-size': '12px',
+                'padding': '10px 2px 0', 'line-height': '1.5'
+            });
+        $('.amino-acid-card').css({
+            position: 'relative',
             'box-sizing': 'border-box',
-            'width': '50%',
+            width: 'calc(50% - 8px)',
             display: 'inline-block',
-            'vertical-align':'top'
+            'vertical-align': 'top',
+            padding: '14px',
+            margin: '0 4px',
+            'border': '1px solid #e2e8f0',
+            'border-radius': '12px',
+            'background': '#f8fafc'
         });
         $('.input-nucleotides').css({
-            'font-family': 'arial',
-            'font-size': '1em',
+            'font-family': 'Arial, sans-serif',
+            'font-size': '15px',
             width: '100%',
-            'box-sizing':'border-box',
+            height: '42px',
+            'box-sizing': 'border-box',
+            'border-radius': '8px',
+            'border': '1px solid #cbd5e1',
+            'box-shadow': 'none'
         }).addClass('form-control')
         .on('input change paste', function () {
             codon1 = wildtype.val();
@@ -103,8 +148,18 @@ function Codonwheel() {
         var aamutantcontainer = $('<div>').appendTo(aamutant).css({ position: 'relative' });
         $('<div>').appendTo(aawildtypecontainer).css({ height: '200px', position: 'relative' });
         $('<div>').appendTo(aamutantcontainer).css({ height: '200px', position: 'relative' });
-        var aawildtypeinfo = $('<div>').appendTo(aawildtypecontainer).css({height: '0px',width:'100%',top:0, position:'absolute',overflow:'hidden', 'border-color': options.colors.wildtype, 'border-style': 'solid', 'border-thickness': 'medium','border-top':'none' });
-        var aamutantinfo = $('<div>').appendTo(aamutantcontainer).css({ height: '0px',width:'100%',top:0, position: 'absolute',overflow:'hidden', 'border-color': options.colors.mutant, 'border-style': 'solid', 'border-thickness': 'medium','border-top':'none' });
+        var aawildtypeinfo = $('<div>').appendTo(aawildtypecontainer).css({
+            height: '0px', width: '100%', top: 0, position: 'absolute', overflow: 'hidden',
+            'border': '1px solid #cbd5e1', 'border-top': 'none',
+            'border-radius': '0 0 10px 10px', 'background': '#ffffff',
+            'box-sizing': 'border-box'
+        });
+        var aamutantinfo = $('<div>').appendTo(aamutantcontainer).css({
+            height: '0px', width: '100%', top: 0, position: 'absolute', overflow: 'hidden',
+            'border': '1px solid #cbd5e1', 'border-top': 'none',
+            'border-radius': '0 0 10px 10px', 'background': '#ffffff',
+            'box-sizing': 'border-box'
+        });
         var aawildtypeheader=$('<div>').appendTo(aawildtypeinfo);
         var aamutantheader=$('<div>').appendTo(aamutantinfo);
         var aawildtypebody=$('<div>').appendTo(aawildtypeinfo).css({position:'relative'});
