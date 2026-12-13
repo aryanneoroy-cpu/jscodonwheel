@@ -521,7 +521,8 @@ function Codonwheel() {
                     var key = Object.keys(field)[0];
                     addRow(key, field[key], false);
                 });
-            } else if (value.length === 0) {
+            } else if (value.length === 0 || /^[ACGT]{1,2}$/i.test(value)) {
+                // Empty input or a partial codon made only of valid bases: show placeholders.
                 t.header.text(label + ': AminoAcid {');
                 addRow('Side chain', '—', true);
                 addRow('Charge', '—', true);
